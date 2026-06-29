@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glossary App</title>
+</head>
+<body>
+
+    <h1>Glossary App</h1>
+
+    <form method="POST">
+        <input type="text" name="book_title" placeholder="Book title..." />
+        <textarea name="text" rows="5" cols="40"></textarea><br><br>
+        <button type="submit">Generate Glossary</button>
+    </form>
+
+    {% if grouped %}
+    <h2>Glossary</h2>
+
+    {% for letter, words in grouped.items() %}
+        <h3>{{ letter }}</h3>
+        <ul>
+            {% for word in words %}
+                <li>{{ word|safe }}</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% endif %}
+
+    {% if result %}
+        <h2>Glossary</h2>
+        <ul>
+            {% for item in result %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+</body>
+</html>
